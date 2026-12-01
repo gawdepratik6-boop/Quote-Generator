@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Random Quote Generator</h1>
+        <p class="subtitle">Fetches quotes from an external API and saves them in SQLite</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="quote-box">
+            {% if latest_quote %}
+                <p class="quote-text">"{{ latest_quote['quote'] }}"</p>
+                <p class="quote-author">- {{ latest_quote['author'] }}</p>
+            {% else %}
+                <p class="quote-empty">No quotes fetched yet. Click the button below to get your first quote!</p>
+            {% endif %}
+
+            <form action="{{ url_for('fetch_quote') }}" method="POST">
+                <button type="submit" class="btn-primary">Get Random Quote</button>
+            </form>
+        </div>
+
+        <div class="history-section">
+            <div class="history-header">
+                <h2>Quote History ({{ history|length }})</h2>
+                {% if history %}
+                    <form action="{{ url_for('clear_history') }}" method="POST">
+                        <button type="submit" class="btn-danger">Clear History</button>
+                    </form>
+                {% endif %}
+            </div>
+
+            {% if history %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Quote</th>
+                            <th>Author</th>
+                            <th>Saved At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in history %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>"{{ item['quote'] }}"</td>
+                                <td>{{ item['author'] }}</td>
+                                <td>{{ item['created_at'] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="no-history">Your quote history is empty.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
