@@ -13,14 +13,12 @@ DB_PATH = os.path.join(BASE_DIR, "quotes.db")
 
 
 def get_db_connection():
-    """Create and return a connection to the SQLite database."""
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def init_db():
-    """Initialize the quotes table if it does not exist."""
     conn = get_db_connection()
     conn.execute(
         """
@@ -37,7 +35,6 @@ def init_db():
 
 
 def fetch_quote_from_api():
-    """Fetch a random quote from an external API and return (quote, author)."""
     apis = [
         ("https://dummyjson.com/quotes/random", "dummyjson"),
         ("https://zenquotes.io/api/random", "zenquotes"),
@@ -67,7 +64,6 @@ def fetch_quote_from_api():
 
 @app.route("/")
 def index():
-    """Display the latest quote and full quote history."""
     conn = get_db_connection()
     history = conn.execute(
         "SELECT id, quote, author, created_at FROM quotes ORDER BY id DESC"
@@ -80,7 +76,6 @@ def index():
 
 @app.route("/fetch", methods=["POST"])
 def fetch_quote():
-    """Fetch a new random quote from the API and save it to the database."""
     quote_text, author = fetch_quote_from_api()
 
     if quote_text and author:
@@ -103,7 +98,6 @@ def fetch_quote():
 
 @app.route("/clear", methods=["POST"])
 def clear_history():
-    """Delete all saved quotes from the database."""
     conn = get_db_connection()
     conn.execute("DELETE FROM quotes")
     conn.commit()

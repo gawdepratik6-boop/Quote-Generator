@@ -1,27 +1,14 @@
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Virtual environments
 venv/
 .venv/
 env/
-
-# Database files
 *.db
 *.sqlite
 *.sqlite3
-
-# Environment variables
 .env
-
-# Flask instance folder
 instance/
-
-# IDE / Editor
 .vscode/
 .idea/
-
-# Testing
 .pytest_cache/
